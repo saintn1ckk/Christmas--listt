@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas List 🎄</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(#063b27, #071b13);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  padding-top: 100px;
+  font-size: 38px;
+}
+
+p {
+  font-size: 18px;
+}
+
+button {
+  background: #c62828;
+  color: white;
+  border: none;
+  padding: 18px 30px;
+  border-radius: 12px;
+  font-size: 19px;
+  margin-top: 25px;
+}
+
+.gift {
+  position: fixed;
+  top: -60px;
+  font-size: 30px;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎄 My Christmas List 🎄</h1>
+<p>Welcome! Here's what I'm wanting for Christmas!</p>
+
+<button onclick="window.location.href='https://www.icloud.com/notes/074oUD0q4FPAqnbKFlkfUrtiQ#Christmas_List'">
+View My Christmas List 🎁
+</button>
+
+<script>
+const presents = ["🎁","🎄","⭐","🔔","❄️","🎅"];
+
+for (let i = 0; i < 25; i++) {
+  const gift = document.createElement("div");
+  gift.className = "gift";
+  gift.textContent = presents[Math.floor(Math.random() * presents.length)];
+  gift.style.left = Math.random() * 100 + "vw";
+  gift.style.animationDuration = (4 + Math.random() * 7) + "s";
+  gift.style.animationDelay = Math.random() * 8 + "s";
+  document.body.appendChild(gift);
+}
+</script>
+
+</body>
+</html>
